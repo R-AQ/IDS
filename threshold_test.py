@@ -45,11 +45,16 @@ def count_port_scan_alerts(threshold):
     return correct, false_alarms
 
 
-print()
-print("| Port-scan threshold | Port-scan alerts (from Kali) | False alarms (other IPs) |")
-print("|---|---|---|")
+lines = [
+    "| Port-scan threshold | Port-scan alerts (from Kali) | False alarms (other IPs) |",
+    "|---|---|---|",
+]
 for threshold in THRESHOLDS:
     correct, false_alarms = count_port_scan_alerts(threshold)
-    print(f"| {threshold} ports | {correct} | {false_alarms} |")
+    lines.append(f"| {threshold} ports | {correct} | {false_alarms} |")
+
 print()
-print("Copy this table and send it to C.")
+print("\n".join(lines))
+with open("threshold_results.txt", "w") as f:
+    f.write("\n".join(lines) + "\n")
+print("\nSaved to threshold_results.txt - put it in the CYS502_tests folder.")
